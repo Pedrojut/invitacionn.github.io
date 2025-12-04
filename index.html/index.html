@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    video {
+      width: 90%;
+      max-width: 480px;  /* tamaño máximo en desktop */
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <video 
+    id="videoInvitacion"
+    src="WhatsApp-Video.mp4"
+    autoplay
+    loop
+    playsinline
+    preload="auto"
+  ></video>
+
+  <script>
+    const video = document.getElementById('videoInvitacion');
+
+    // Detectar si es móvil
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      video.muted = true;    // en móviles autoplay solo funciona si está silenciado
+      video.play();
+    } else {
+      video.muted = false;   // en desktop permitir sonido
+      video.play().catch(() => {
+        // Si autoplay falla, esperar a que el usuario toque el video
+        video.controls = true;
+      });
+    }
+  </script>
+
+</body>
+</html>
